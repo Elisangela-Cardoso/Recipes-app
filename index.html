@@ -1,46 +1,44 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recipes</title>
-    <link rel="stylesheet" href="./styles/reset.css" />
-    <link rel="stylesheet" href="./styles/font.css" />
-    <link rel="stylesheet" href="./styles/main.css" />
-    <link rel="stylesheet" href="./styles/meal-card.css" />
-    <link rel="stylesheet" href="./styles/category-card.css" />
-    <link rel="stylesheet" href="./styles/modal.css" />
-  </head>
-  <body>
-    <header id="header-color">
-      <div class="header-content">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipes</title>
+  <link rel="stylesheet" href="./styles/reset.css" />
+  <link rel="stylesheet" href="./styles/font.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/meal-card.css" />
+  <link rel="stylesheet" href="./styles/category-card.css" />
+  <link rel="stylesheet" href="./styles/modal.css" />
+</head>
+
+<body>
+  <header id="header-color">
+    <div class="header-content">
       <div class="header-logo"></div>
       <div class="header-title">RECIPES</div>
       <div class="header-search"><input type="text" placeholder="Search...">
       </div>
-      </div>
-    </header>
-    <main>
-      <div class="main-title-logo">
-        <div class="main-logo"></div>
-        <div class="main-title">Meals</div>
-      </div>
-      <aside class="category-card">
-       <div class="category-card__beef"></div>
-       <div class="category-card__chicken"></div>
-       <div class="category-card__dessert"></div>
-       <div class="category-card__lamb"></div>
-       <div class="category-card__miscella"></div>
-       <div class="category-card__pasta"></div>
-      </aside>
-      <section id="meal-card">
-      
-      </section>
+    </div>
+  </header>
+  
+  <main>
+    <div class="main-title-logo">
+      <div class="main-logo"></div>
+      <div class="main-title">Meals</div>
+    </div>
+    <div class="container">
+    <aside id="sidebar"></aside>
+    <section id="meal-card" class="meals-grid"></section>
+    </div>
     </main>
-    <footer class="footer">
-      <p class="infor">Copyright © 2026 Elisângela Cardoso
-      </p>
-    </footer>
-    <script type="module" src="./scripts/main.js"></script>
-  </body>
+
+  <footer class="footer">
+    <p class="infor">Copyright © 2026 Elisângela Cardoso
+    </p>
+  </footer>
+  <script type="module" src="./scripts/main.js"></script>
+</body>
+
 </html>

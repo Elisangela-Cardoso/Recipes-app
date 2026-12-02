@@ -34,7 +34,14 @@
     font-family: "inter";
     src: url(/assets/fonts/Inter/static/Inter_24pt-ExtraLight.ttf);
     font-weight: 300;
-    font-style: light;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "inter";
+    src: url(/assets/fonts/Inter/static/Inter_18pt-ExtraLight.ttf);
+    font-weight: 200;
+    font-style: normal;
 }
 
 body {
