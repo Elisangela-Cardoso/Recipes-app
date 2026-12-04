@@ -16,27 +16,27 @@ export const categoryIcons = {
 }
 
 export function createCategoryCard(
-    idCategory,
-    strCategory,
-    loadMealsByCategoryName
+  idCategory,
+  strCategory,
+  loadMealsByCategoryName
 ) {
 
-    const card = document.createElement('div');
+  const card = document.createElement('div')
 
-    card.setAttribute('id', idCategory);
-    card.classList.add('category-item');
+  card.setAttribute('id', idCategory)
+  card.classList.add('category-item')
 
-    const iconPath = categoryIcons[strCategory];
+  const iconPath = categoryIcons[strCategory]
 
-    card.innerHTML = `
+  card.innerHTML = `
         <img src="${iconPath}" alt="${strCategory}">
-    `;
+    `
 
-    card.addEventListener('click', () => {
-        loadMealsByCategoryName(strCategory);
-    });
+  card.addEventListener('click', () => {
+    loadMealsByCategoryName(strCategory)
+  })
 
-    return card;
+  return card;
 }
 createCategoryCard()
 

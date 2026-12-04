@@ -20,6 +20,7 @@
     align-items: center;
     margin-left: 212px;
     padding-top: 5px;
+
 }
 
 .header-title {
@@ -35,8 +36,7 @@
 .header-search {
     margin-left: 350px;
     margin-top: 19px;
-    
-    
+
 }
 
 .header-search input {
@@ -63,6 +63,7 @@
 
 .main-logo {
     background-image: url('../assets/images/mini-magnify-glass.svg');
+    flex-shrink: 0;
     background-repeat: no-repeat;
     background-position: center;
     width: 20px;

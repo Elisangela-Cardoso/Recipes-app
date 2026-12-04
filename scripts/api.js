@@ -38,12 +38,23 @@ export async function getMealsByCategoryName(name) {
         return null
     }
 }
-
 /**
  * Get meals details
  */
-export async function getMealDetailsById(idMeal) {
-    
+export async function getMealDetailsById(idMeal) {   
+    try {
+        const result = await fetch(`${url}/lookup.php?i=${idMeal}`)
+
+        if (!result.ok) {
+            throw new Error('Failed to fetch meals');   
+        }
+
+        const data = await result.json()
+        return data
+    } catch (error) {
+        console.error('Error seaching meals:', error)
+        return null 
+    }
 }
 
 /**
@@ -51,7 +62,20 @@ export async function getMealDetailsById(idMeal) {
  */
 
 export async function getMealByName(mealName) {
-   
+   try {
+      const result = await fetch(`${url}/search.php?s=${encodeURIComponent(mealName)}`)
+
+      if (!result.ok) {
+        throw new Error("Failed to fetch name"); 
+      }
+
+      const data = await result.json()
+      return data
+
+   } catch (error) {
+       console.error('Error seaching meals:', error)
+       return null 
+   }
 }
 
 

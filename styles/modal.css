@@ -1,33 +1,104 @@
-.meal-modal {}
+dialog {
+ 
 
-.meal-modal__overlay {}
+}
+.meal-modal {
+    display: flex;
+    justify-content: space-between;
+}
 
-.meal-modal__container {}
+.meal-modal__overlay {
+    display: flex;
+    justify-content: space-between;
+    
+}
 
-.meal-modal__logo-container {}
+.meal-modal__container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
 
-.meal-modal__logo {}
+.meal-modal__logo-container {
+    display: flex;
+    align-items: center;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 20px;
+    color: #FCC436;  
 
-.meal-modal__logo-icon {}
+}
 
-.meal-modal__text {}
+.modal-close {
+   width: 28px;
+   height: 28px;
+   color: #41197F;
+   font-size: large;
+   cursor: pointer;
+}
+
+.meal-modal__logo {
+   width: 60px;
+   height: 60px;
+}
+
+.meal-modal__logo-icon {
+    margin-left: 10px;
+}
+
+.meal-modal__text {
+    width: 402px;
+    margin-left: 60px;
+
+}
 
 .content {}
 
 .content__first-section {}
 
-.content__title {}
+.content__title {
+    font-style: normal;
+    font-weight: 400;
+    color: #41197F;
+    font-size: 30px;
+}
 
-.content__subtitle--highlight {}
+.content__subtitle--highlight {
+    color: #41197F;
+    font-style: normal;
+    font-weight: 600;
+    padding: 10px 0 10px 0;
+}
 
 .content__image-container {}
 
-.content__image {}
+.content__image {
+    width: 452px;
+    
+}
 
-.content__subtitle {}
+.content__subtitle {
+    color: #FCC436;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 15px;
+    padding: 15px 0 15px 0px;
+}
 
-.content_ingredients {}
+.content_ingredients {
+    color: #807878;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    padding: 10px 0 100px 0;
+    
+}
 
-.ingredients__text {}
+.ingredients__text {
+    color: #807878;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+}
 
 .content_instructions {}

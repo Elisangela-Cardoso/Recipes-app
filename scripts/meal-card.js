@@ -2,7 +2,7 @@ export function createMealCard(
     idMeal,
     strMeal,
     strMealThumb,
-    callbackFunction
+    createMealModal
 ) {
 
     const card = document.createElement('div');
@@ -21,7 +21,7 @@ export function createMealCard(
     const image = card.querySelector('img');
 
     image.addEventListener('click', () => {
-        callbackFunction(idMeal);
+        createMealModal(idMeal);
     });
 
     return card;

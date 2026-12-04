@@ -27,7 +27,7 @@ async function loadCategories() {
 }
 
 async function loadMealsByCategoryName(name) {
-
+    console.log('Buscando pratos de:', name)
     try {
         const result = await getMealsByCategoryName(name);
 
@@ -69,7 +69,23 @@ async function loadMealsByCategoryName(name) {
 }
 
 async function loadMealDetailsById(mealId) {
-    
+    try {
+        const result = await getMealDetailsById(mealId)
+
+        if (!result || !result.meals) return
+
+        const meal = result.meals[0]
+
+        const container = document.getElementById('modal')
+        container.innerHTML = ''
+
+        const modal = createMealModal(meal)
+        container.appendChild(modal)
+        modal.showModal()
+
+    } catch (error) {
+        console.error('Error loading meal details:', error)
+    }
 }
 
 loadCategories();
