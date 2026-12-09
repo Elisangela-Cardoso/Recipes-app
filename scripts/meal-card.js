@@ -1,15 +1,15 @@
 export function createMealCard(
-    idMeal,
-    strMeal,
-    strMealThumb,
-    createMealModal
+     idMeal,
+     strMeal,
+     strMealThumb,
+     createMealModal
 ) {
 
-    const card = document.createElement('div');
+     const card = document.createElement('div');
 
-    card.setAttribute('id', idMeal);
+     card.setAttribute('id', idMeal);
 
-    card.innerHTML = `
+     card.innerHTML = `
         <div class="meal-card__image-container">
             <div class="meal-card__image">
                 <img src="${strMealThumb}" alt="${strMeal}">
@@ -18,14 +18,16 @@ export function createMealCard(
         </div>
     `;
 
-    const image = card.querySelector('img');
+     const image = card.querySelector('img');
 
-    image.addEventListener('click', () => {
-        createMealModal(idMeal);
-    });
+     image.addEventListener('click', () => {
+          createMealModal(idMeal);
+     });
 
-    return card;
+
+     return card;
 }
+
 
 
 

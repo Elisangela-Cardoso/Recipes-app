@@ -1,7 +1,7 @@
-import { getCategories, getMealsByCategoryName, getMealDetailsById } from './api.js'
+import { getCategories, getMealsByCategoryName, getMealDetailsById,getMealByName} from './api.js'
 import { createCategoryCard, categoryIcons } from './category-card.js'
-import { createMealCard } from './meal-card.js'
-import { createMealModal } from './meal-modal.js'
+import { createMealCard} from './meal-card.js'
+import { createMealModal, } from './meal-modal.js'
 
 
 async function loadCategories() {
@@ -76,7 +76,7 @@ async function loadMealDetailsById(mealId) {
 
         const meal = result.meals[0]
 
-        const container = document.getElementById('modal')
+        const container = document.getElementById('modal') 
         container.innerHTML = ''
 
         const modal = createMealModal(meal)
@@ -88,7 +88,58 @@ async function loadMealDetailsById(mealId) {
     }
 }
 
+async function searchMeals() {
+    const searchInput = document.getElementById('search-input');
+
+    const searchValue = searchInput.value.trim();
+
+    const cards = document.getElementById('meal-card');
+
+    cards.innerHTML = '';
+
+    if (!searchValue) {
+        loadMealsByCategoryName('beef');
+        return;
+    }
+
+    try {
+        const result = await getMealByName(searchValue);
+
+        if (!result || !result.meals) {
+            cards.innerHTML = '<p>No meals found!</p>';
+            return;
+        }
+
+        const { meals } = result;
+
+        for (let index = 0; index < meals.length; index++) {
+
+            const {
+                idMeal,
+                strMeal,
+                strMealThumb
+            } = meals[index];
+
+            const card = createMealCard(
+                idMeal,
+                strMeal,
+                strMealThumb,
+                loadMealDetailsById
+            );
+
+            cards.appendChild(card);
+        }
+
+    } catch (error) {
+        console.error('Error searching meals:', error);
+    }
+}
+const searchInput = document.getElementById('search-input');
+
+searchInput.addEventListener('input', searchMeals);
+
 loadCategories();
 loadMealsByCategoryName('beef')
+
 
 

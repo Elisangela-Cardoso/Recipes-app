@@ -14,6 +14,10 @@ export function createMealModal(meal) {
         }
     }
 
+    if (meal.strArea === null) {
+        meal.strArea = ''
+    }
+
     modal.innerHTML = `
         <div>
             <div class='meal-modal'>
@@ -43,16 +47,20 @@ export function createMealModal(meal) {
         </div>
     `
 
-    modal.querySelector('.modal-close').addEventListener('click', () => {
-        modal.close()
-    })
-
     modal.showModal()
+
+    const closeButton = document.querySelector('.modal-close')
+
+    closeButton.addEventListener('click', () => {
+        modal.close()
+        modal.innerHTML = ''
+    })
+    
+    
 }
 
 
-/*
-id, title, subtitle, urlImage, ingredients, instructions, callbackFunction */
+
 
 
 
